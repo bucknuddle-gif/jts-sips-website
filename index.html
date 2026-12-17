@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JT's Sips | Coffee in downtown Washington, Iowa (demo)</title>
+<meta name="claude:search" content="A demo website for a small-town coffee shop: a bright, friendly homepage with the drink menu, the owners' story, a visit section and a catering request form. Built as a sales sample by a web design company, like a cafe or coffee shop website.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--brown:#3B2416;--latte:#F6E9DA;--cream:#FFF9F2;--teal:#1F9E95;--berry:#E2557A;--sun:#F5B83D;--ink:#2A1B12;--muted:#6E5A4C}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a{color:inherit}
+.demo{background:#000;color:#fff;font-size:13px;text-align:center;padding:8px 16px}.demo b{color:var(--sun)}
+.top{background:var(--teal);color:#fff;font-size:14px;padding:8px 6vw;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:2px solid var(--latte);padding:12px 6vw;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:Fredoka,sans-serif;font-size:26px;color:var(--brown);line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;gap:22px;align-items:center;font-weight:700;flex-wrap:wrap}
+nav a{text-decoration:none}nav a:hover{color:var(--berry)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--berry);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:700 16px Nunito,sans-serif;min-height:44px}
+.btn:hover{filter:brightness(.95)}
+.btn.alt{background:#fff;color:var(--brown);border:2px solid var(--brown)}
+.hero{background:var(--latte);padding:64px 6vw 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px;align-items:center}
+.pill{display:inline-block;background:#fff;border:2px solid var(--brown);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+h1{font-family:Fredoka,sans-serif;font-size:clamp(40px,5.6vw,66px);line-height:1.02;margin:0 0 18px;color:var(--brown)}
+h1 span{color:var(--berry)}
+.hero p{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:80px 6vw}
+.kicker{font-weight:700;color:var(--teal);margin-bottom:6px}
+h2{font-family:Fredoka,sans-serif;font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 12px;color:var(--brown)}
+.lead{font-size:18px;color:var(--muted);max-width:640px;margin:0 0 36px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.item{background:#fff;border:2px solid var(--latte);border-radius:20px;padding:22px;transition:transform .15s}
+.item:hover{transform:translateY(-3px) rotate(-.5deg)}
+.dot{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.item h3{font-family:Fredoka,sans-serif;margin:0 0 4px;font-size:21px;color:var(--brown)}.item p{margin:0;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.story{background:var(--brown);color:#FDEFE2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px;align-items:center}
+.story h2{color:#fff}.story .lead{color:#E8D5C4}
+.story .kicker{color:var(--sun)}
+.big{font-family:Fredoka,sans-serif;font-size:30px;line-height:1.2;color:#fff;margin:0 0 18px}
+.ph{aspect-ratio:4/3;border-radius:22px;border:2px dashed rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#E8D5C4}
+.time{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.step{background:#fff;border-radius:20px;padding:22px;border:2px solid var(--latte)}
+.step b{font-family:Fredoka,sans-serif;font-size:28px;color:var(--berry);display:block}
+.step p{margin:4px 0 0;color:var(--muted)}
+.visit{background:var(--latte);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px}
+.label{font-weight:700;color:var(--teal);font-size:14px;margin-bottom:2px}
+.vbox{display:grid;gap:20px;align-content:start;font-size:17px}
+form{background:#fff;border-radius:22px;padding:26px;display:grid;gap:14px;border:2px solid #EBD9C6}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,textarea,select{font:16px Nunito,sans-serif;padding:12px 14px;border:2px solid #E4D3C2;border-radius:12px;background:var(--cream)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus,.btn:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+details{background:#fff;border:2px solid var(--latte);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:17px}details p{margin:10px 0 0;color:var(--muted)}
+footer{background:var(--brown);color:#E8D5C4;padding:36px 6vw;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+footer b{color:#fff;font-family:Fredoka,sans-serif;font-size:20px}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made for <b>JT's Sips</b> by Main Street Web Co. This is not the business's official site.</div>
+<div class="top"><span>Now open in downtown Washington, Iowa</span><span>116A E. Washington St.</span></div>
+<header>
+<a class="logo" href="#"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#E2557A"/><path d="M13 17h18v9a9 9 0 0 1-18 0z" fill="#fff"/><path d="M31 19h3a3.5 3.5 0 0 1 0 7h-3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M18 9c-1.5 2 1.5 3 0 5M23 8c-1.5 2 1.5 3 0 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="19" cy="22" r="1.6" fill="#3B2416"/><circle cx="25" cy="22" r="1.6" fill="#3B2416"/><path d="M19.5 26q2.5 2 5 0" stroke="#3B2416" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span><b>JT's Sips</b><small>Coffee · Washington, IA</small></span></a>
+<nav><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a><a class="btn" href="#catering">Book the trailer</a></nav>
+</header>
+
+<div class="hero">
+<div>
+<div class="pill">From a little trailer to Main Street</div>
+<h1>Spreading joy, <span>one sip</span> at a time.</h1>
+<p>Espresso, cold brew, Lotus refreshers, popping boba, chai and matcha, made by two teachers who turned a classroom coffee cart into downtown Washington's happiest stop.</p>
+<div class="btns"><a class="btn" href="#menu">See the menu</a><a class="btn alt" href="#visit">Find us</a></div>
+</div>
+<svg viewBox="0 0 480 420" role="img" aria-label="Illustration of a smiling iced drink with boba next to a coffee cup and a small trailer">
+<circle cx="250" cy="210" r="180" fill="#fff"/>
+<g transform="translate(70 230)"><rect x="0" y="40" width="170" height="90" rx="18" fill="#1F9E95"/><rect x="20" y="58" width="80" height="40" rx="8" fill="#FFF9F2"/><path d="M20 58h80l-8 14H28z" fill="#F5B83D"/><circle cx="40" cy="140" r="16" fill="#3B2416"/><circle cx="140" cy="140" r="16" fill="#3B2416"/><circle cx="40" cy="140" r="6" fill="#fff"/><circle cx="140" cy="140" r="6" fill="#fff"/><text x="132" y="86" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#fff" text-anchor="middle">JT's</text></g>
+<g transform="translate(250 60)"><path d="M10 40h120l-14 240a20 20 0 0 1-20 18H44a20 20 0 0 1-20-18z" fill="#F7C5D3" stroke="#3B2416" stroke-width="5"/><rect x="0" y="26" width="140" height="22" rx="10" fill="#E2557A" stroke="#3B2416" stroke-width="5"/><rect x="82" y="-30" width="12" height="70" rx="6" fill="#1F9E95" stroke="#3B2416" stroke-width="4" transform="rotate(12 88 5)"/><g fill="#3B2416"><circle cx="45" cy="250" r="9"/><circle cx="70" cy="262" r="9"/><circle cx="95" cy="248" r="9"/><circle cx="58" cy="232" r="9"/><circle cx="84" cy="228" r="9"/></g><circle cx="52" cy="130" r="6" fill="#3B2416"/><circle cx="90" cy="130" r="6" fill="#3B2416"/><path d="M56 152q15 14 30 0" stroke="#3B2416" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="146" r="7" fill="#E2557A" opacity=".5"/><circle cx="102" cy="146" r="7" fill="#E2557A" opacity=".5"/></g>
+<g fill="#F5B83D"><path d="M110 90l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M420 280l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+</svg>
+</div>
+
+<section id="menu">
+<div class="kicker">The menu</div>
+<h2>Something for every kind of sipper</h2>
+<p class="lead">Hot, iced or popping: here's what's on the board.</p>
+<div class="menu">
+<div class="item"><div class="dot" style="background:#F1E0CF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3B2416" stroke-width="2" aria-hidden="true"><path d="M4 8h13v6a6 6 0 0 1-12 0z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2"/></svg></div><h3>Espresso drinks</h3><p>Lattes, mochas and more, hot or iced.</p></div>
+<div class="item"><div class="dot" style="background:#E3F3F1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F9E95" stroke-width="2" aria-hidden="true"><path d="M6 6h12l-1.5 15h-9z"/><path d="M8 11h8"/></svg></div><h3>Cold brew</h3><p>Smooth, slow-steeped and ready when you are.</p></div>
+<div class="item"><div class="dot" style="background:#FCE3EA"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E2557A" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Lotus refreshers</h3><p>Bright, fruity and full of energy.</p></div>
+<div class="item"><div class="dot" style="background:#F7EAF9"><svg width="28" height="28" viewBox="0 0 24 24" fill="#7B3FA0" aria-hidden="true"><circle cx="7" cy="16" r="3"/><circle cx="14" cy="18" r="3"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="13" r="2.5"/></svg></div><h3>Popping boba</h3><p>Add a burst of fun to any drink.</p></div>
+<div class="item"><div class="dot" style="background:#FBEFD9"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C98A1A" stroke-width="2" aria-hidden="true"><path d="M5 9h14l-2 11H7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div><h3>Chai</h3><p>Warm, spiced and cozy.</p></div>
+<div class="item"><div class="dot" style="background:#E6F2DC"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4E8A2E" stroke-width="2" aria-hidden="true"><path d="M5 20c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 20 13 12"/></svg></div><h3>Matcha</h3><p>Earthy green tea, whisked your way.</p></div>
+</div>
+<p class="note">Plus grab-and-go baked goods from Mom's Two Hands Bakery. [Prices and seasonal specials go here.]</p>
+</section>
+
+<section id="story" class="story">
+<div>
+<div class="kicker">Our story</div>
+<h2>Meet the J and the T</h2>
+<p class="big">It started in a special education classroom.</p>
+<p class="lead">Julie Klett and Tina Conwell are special education teachers who began making coffee with their students so they could learn real-life skills. Year after year it grew, into a coffee trailer and then, in March 2026, a downtown storefront.</p>
+<p class="lead" style="margin-bottom:0">[Julie and Tina's own words go here: what JT's Sips means to them and to Washington.]</p>
+</div>
+<div class="ph">Photo of Julie and Tina at the ribbon cutting goes here</div>
+</section>
+
+<section>
+<div class="kicker">How we grew</div>
+<h2>One sip, then another</h2>
+<div class="time" style="margin-top:28px">
+<div class="step"><b>The classroom</b><p>Coffee made with students to practice life skills.</p></div>
+<div class="step"><b>The trailer</b><p>Rolling out to events and spreading joy since 2022.</p></div>
+<div class="step"><b>Main Street</b><p>Ribbon cut on our downtown shop on March 5, 2026.</p></div>
+</div>
+</section>
+
+<section id="visit" class="visit">
+<div class="vbox">
+<div><div class="kicker">Visit us</div><h2>Come say hi</h2></div>
+<div><div class="label">Address</div>116A E. Washington St., Washington, IA 52353 (near the movie theater)<br><a href="https://www.google.com/maps/search/?api=1&query=116A%20E%20Washington%20St%20Washington%20IA%2052353" target="_blank" rel="noopener">Open in Google Maps</a></div>
+<div><div class="label">Email</div>jtssips@gmail.com</div>
+<div><div class="label">Hours</div>[Shop hours go here]</div>
+</div>
+<div id="catering">
+<form id="f">
+<div class="kicker" style="margin:0">Events &amp; catering</div>
+<h2 style="font-size:30px;margin:0">Book the JT's Sips trailer</h2>
+<div class="row"><label for="n">Name<input id="n" required placeholder="Your name"></label><label for="d">Event date<input id="d" type="date"></label></div>
+<label for="e">Email<input id="e" type="email" required placeholder="you@example.com"></label>
+<label for="t">Tell us about your event<textarea id="t" placeholder="School event, party, festival, office treat..."></textarea></label>
+<button class="btn" id="sb" type="submit">Send request</button>
+</form>
+</div>
+</section>
+
+<section id="faq" style="padding-top:60px">
+<div class="kicker">Questions</div>
+<h2>Good to know</h2>
+<div style="max-width:760px;margin-top:20px">
+<details><summary>Where are you located?</summary><p>Downtown Washington at 116A E. Washington St., near the movie theater.</p></details>
+<details><summary>Do you have boba?</summary><p>Yes. Add popping boba to any drink.</p></details>
+<details><summary>Can we book the trailer for an event?</summary><p>[Confirm with Julie and Tina.] Send a request with the form above.</p></details>
+<details><summary>Do you have food?</summary><p>Yes, grab-and-go baked goods from Mom's Two Hands Bakery.</p></details>
+</div>
+</section>
+
+<footer><div><b>JT's Sips</b><br>116A E. Washington St., Washington, IA 52353 · jtssips@gmail.com</div><div>Demo website by Main Street Web Co.</div></footer>
+<script>
+{const f=document.getElementById('f');f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('sb').textContent='Demo only: requests will go to JT\'s Sips once the site is live';});}
+</script>
+</body>
+</html>
